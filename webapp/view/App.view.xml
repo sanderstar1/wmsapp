@@ -1,0 +1,44 @@
+<mvc:View
+  controllerName="wmsapp.controller.App"
+  displayBlock="true"
+  xmlns="sap.m"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns:l="sap.ui.layout">
+  <App>
+    <Page showHeader="false" enableScrolling="false" class="appPage">
+      <Button id="btnShowLayers" icon="sap-icon://layer" type="Transparent" press="onShowLayersPress" tooltip="{i18n>layersTitle}" class="layersButton" />
+      <l:Splitter orientation="Horizontal" height="100%">
+        <VBox id="layersPanel" class="layersPanel" height="100%">
+          <layoutData>
+            <l:SplitterLayoutData size="320px" />
+          </layoutData>
+          <Toolbar>
+            <Title text="{i18n>layersTitle}" />
+          </Toolbar>
+          <MessageStrip
+            text="{layers>/error}"
+            type="Error"
+            showIcon="true"
+            visible="{= !!${layers>/error} }" />
+          <Text
+            text="{i18n>loadingLayers}"
+            visible="{= !${layers>/error} &amp;&amp; ${layers>/layers}.length === 0 }"
+            class="sapUiSmallMargin" />
+          <List
+            id="layersList"
+            class="layersList"
+            mode="MultiSelect"
+            selectionChange="onLayerSelectionChange"
+            items="{layers>/layers}"
+            noDataText="{i18n>loadingLayers}">
+            <StandardListItem
+              title="{layers>title}"
+              description="{layers>name}"
+              selected="{layers>selected}" />
+          </List>
+        </VBox>
+        <VBox id="mapContainer" class="mapContainer" height="100%" width="100%" />
+      </l:Splitter>
+    </Page>
+  </App>
+</mvc:View>

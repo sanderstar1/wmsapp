@@ -1,0 +1,23 @@
+.appPage {
+  height: 100%;
+}
+
+.mapContainer {
+  height: 100%;
+  width: 100%;
+}
+
+.layersPanel {
+  height: 100%;
+}
+
+.layersList {
+  height: 100%;
+}
+
+.layersButton {
+  position: absolute;
+  z-index: 10;
+  left: 0.5rem;
+  top: 0.5rem;
+}

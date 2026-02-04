@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>WMS Map</title>
+  <style>
+    html, body, #content, #container, #container-uiarea {
+      height: 100%;
+      margin: 0;
+    }
+  </style>
+  <script
+    id="sap-ui-bootstrap"
+    src="https://ui5.sap.com/resources/sap-ui-core.js"
+    data-sap-ui-theme="sap_horizon"
+    data-sap-ui-compatVersion="edge"
+    data-sap-ui-async="true"
+    data-sap-ui-oninit="module:wmsapp/init"
+    data-sap-ui-resourceroots='{"wmsapp": "./"}'
+  ></script>
+</head>
+<body class="sapUiBody sapUiSizeCompact">
+  <div id="bootMessage" style="padding:1rem; font-family: Arial, sans-serif;">Booting UI5...</div>
+  <div id="content"></div>
+</body>
+</html>
