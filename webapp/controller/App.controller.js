@@ -101,7 +101,7 @@ sap.ui.define([
             oUnique.set(sName, {
               name: sName,
               title: oTitleNode ? oTitleNode.textContent.trim() : sName,
-              selected: true
+              selected: false
             });
           }
         }
@@ -132,9 +132,12 @@ sap.ui.define([
           "esri/Map",
           "esri/views/MapView",
           "esri/layers/WMSLayer",
-          "esri/widgets/LayerList",
+          "esri/Basemap",
+          "esri/geometry/SpatialReference",
+          "esri/widgets/BasemapGallery",
           "esri/widgets/Expand"
-        ], (Map, MapView, WMSLayer, LayerList, Expand) => {
+        ], (Map, MapView, WMSLayer, Basemap, SpatialReference, BasemapGallery, Expand) => {
+          const oRdSpatialReference = new SpatialReference({ wkid: 28992 });
           const oWmsLayer = new WMSLayer({
             url: WMS_BASE_URL,
             title: "WMS Layers",
@@ -147,8 +150,27 @@ sap.ui.define([
             })
           });
 
+          const aWmsBasemaps = aLayers.map(function (oLayer) {
+            return new Basemap({
+              title: oLayer.title,
+              spatialReference: oRdSpatialReference,
+              baseLayers: [
+                new WMSLayer({
+                  url: WMS_BASE_URL,
+                  sublayers: [
+                    {
+                      name: oLayer.name,
+                      title: oLayer.title,
+                      visible: true
+                    }
+                  ]
+                })
+              ]
+            });
+          });
+
           const oMap = new Map({
-            basemap: "streets-vector",
+            basemap: aWmsBasemaps[0] || "streets-vector",
             layers: [oWmsLayer]
           });
 
@@ -156,22 +178,25 @@ sap.ui.define([
           this._mapView = new MapView({
             container: oContainer,
             map: oMap,
-            center: [5.3, 52.2],
-            zoom: 8
+            spatialReference: oRdSpatialReference,
+            extent: {
+              xmin: 0,
+              ymin: 300000,
+              xmax: 300000,
+              ymax: 620000,
+              spatialReference: oRdSpatialReference
+            }
           });
 
-          const oLayerList = new LayerList({
+          const oBasemapGallery = new BasemapGallery({
             view: this._mapView,
-            listItemCreatedFunction: function (oEvent) {
-              const oItem = oEvent.item;
-              oItem.open = true;
-            }
+            source: aWmsBasemaps
           });
 
           const oExpand = new Expand({
             view: this._mapView,
-            content: oLayerList,
-            expandIcon: "layers"
+            content: oBasemapGallery,
+            expandIcon: "basemap"
           });
 
           this._mapView.ui.add(oExpand, "top-right");
