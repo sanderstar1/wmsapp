@@ -131,10 +131,13 @@ sap.ui.define([
         window.require([
           "esri/Map",
           "esri/views/MapView",
-          "esri/layers/WMSLayer"
-        ], (Map, MapView, WMSLayer) => {
+          "esri/layers/WMSLayer",
+          "esri/widgets/LayerList",
+          "esri/widgets/Expand"
+        ], (Map, MapView, WMSLayer, LayerList, Expand) => {
           const oWmsLayer = new WMSLayer({
             url: WMS_BASE_URL,
+            title: "WMS Layers",
             sublayers: aLayers.map(function (oLayer) {
               return {
                 name: oLayer.name,
@@ -156,6 +159,22 @@ sap.ui.define([
             center: [5.3, 52.2],
             zoom: 8
           });
+
+          const oLayerList = new LayerList({
+            view: this._mapView,
+            listItemCreatedFunction: function (oEvent) {
+              const oItem = oEvent.item;
+              oItem.open = true;
+            }
+          });
+
+          const oExpand = new Expand({
+            view: this._mapView,
+            content: oLayerList,
+            expandIcon: "layers"
+          });
+
+          this._mapView.ui.add(oExpand, "top-right");
 
           this._mapInitialized = true;
         });
