@@ -138,6 +138,18 @@ sap.ui.define([
           "esri/widgets/Expand"
         ], (Map, MapView, WMSLayer, Basemap, SpatialReference, BasemapGallery, Expand) => {
           const oRdSpatialReference = new SpatialReference({ wkid: 28992 });
+          const sNlBbox = "0,300000,300000,620000";
+          const buildThumbnailUrl = function (sLayerName) {
+            return (
+              WMS_BASE_URL +
+              "?service=WMS&request=GetMap&version=1.3.0" +
+              "&layers=" + encodeURIComponent(sLayerName) +
+              "&styles=&crs=EPSG:28992" +
+              "&bbox=" + sNlBbox +
+              "&width=160&height=120" +
+              "&format=image/png&transparent=true"
+            );
+          };
           const oWmsLayer = new WMSLayer({
             url: WMS_BASE_URL,
             title: "WMS Layers",
@@ -153,6 +165,7 @@ sap.ui.define([
           const aWmsBasemaps = aLayers.map(function (oLayer) {
             return new Basemap({
               title: oLayer.title,
+              thumbnailUrl: buildThumbnailUrl(oLayer.name),
               spatialReference: oRdSpatialReference,
               baseLayers: [
                 new WMSLayer({
