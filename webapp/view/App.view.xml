@@ -3,7 +3,8 @@
   displayBlock="true"
   xmlns="sap.m"
   xmlns:mvc="sap.ui.core.mvc"
-  xmlns:l="sap.ui.layout">
+  xmlns:l="sap.ui.layout"
+  xmlns:control="wmsapp.control">
   <App>
     <Page showHeader="false" enableScrolling="false" class="appPage">
       <Button id="btnShowLayers" icon="sap-icon://layer" type="Transparent" press="onShowLayersPress" tooltip="{i18n>layersTitle}" class="layersButton" />
@@ -37,7 +38,12 @@
               selected="{layers>selected}" />
           </List>
         </VBox>
-        <VBox id="mapContainer" class="mapContainer" height="100%" width="100%" />
+        <control:EsriMap
+          id="esriMap"
+          class="mapContainer"
+          width="100%"
+          height="100%"
+          layers="{layers>/layers}" />
       </l:Splitter>
     </Page>
   </App>
